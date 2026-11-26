@@ -23,7 +23,8 @@ class _DettaglioAnnuncioScreenState extends State<DettaglioAnnuncioScreen> {
   @override
   Widget build(BuildContext context) {
     final a = widget.annuncio;
-    final isOwner = _api.isLoggedIn &&
+    final isLoggedIn = _api.isLoggedIn;
+    final isOwner = isLoggedIn &&
         _api.currentAzienda != null &&
         a.aziendaId != null &&
         _api.currentAzienda!.id == a.aziendaId;
@@ -73,29 +74,51 @@ class _DettaglioAnnuncioScreenState extends State<DettaglioAnnuncioScreen> {
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
-                ),
-              if (isOwner) const SizedBox(height: 8),
-              SizedBox(
-                width: double.infinity,
-                height: 52,
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.teal,
+                )
+              else if (isLoggedIn)
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.white12),
                   ),
-                  onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) => CandidaturaScreen(annuncio: a),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.info_outline, size: 20, color: Colors.tealAccent),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'Sei connesso come azienda: le aziende non possono candidarsi agli annunci.',
+                          style: TextStyle(fontSize: 13, color: Colors.white70),
+                        ),
                       ),
-                    );
-                  },
-                  icon: const Icon(Icons.send),
-                  label: const Text(
-                    'Candidati a questa offerta',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ],
+                  ),
+                )
+              else
+                SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: Colors.teal,
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => CandidaturaScreen(annuncio: a),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.send),
+                    label: const Text(
+                      'Candidati a questa offerta',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
         ),

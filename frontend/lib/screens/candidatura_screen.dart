@@ -77,6 +77,16 @@ class _CandidaturaScreenState extends State<CandidaturaScreen> {
   }
 
   Future<void> _inviaCandidatura() async {
+    if (ApiService().isLoggedIn) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Le aziende autenticate non possono candidarsi agli annunci.'),
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+      return;
+    }
+
     if (!_formKey.currentState!.validate()) return;
 
     if (_pickedFileName == null || (_pickedFilePath == null && _pickedFileBytes == null)) {
@@ -156,6 +166,43 @@ class _CandidaturaScreenState extends State<CandidaturaScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (ApiService().isLoggedIn) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text('Invia Candidatura'),
+        ),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.block, size: 56, color: Colors.orangeAccent),
+                const SizedBox(height: 16),
+                const Text(
+                  'Azione non consentita',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Sei connesso come azienda. Le aziende autenticate non possono candidarsi agli annunci.',
+                  style: TextStyle(color: Colors.white70),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 24),
+                FilledButton.icon(
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.arrow_back),
+                  label: const Text('Torna indietro'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Invia Candidatura'),

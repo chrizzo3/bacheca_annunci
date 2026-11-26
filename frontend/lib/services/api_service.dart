@@ -227,6 +227,10 @@ class ApiService {
     required String fileName,
     Uint8List? fileBytes,
   }) async {
+    if (isLoggedIn) {
+      throw Exception('Le aziende autenticate non possono candidarsi agli annunci');
+    }
+
     final url = Uri.parse('$_baseUrl/api/annunci/$annuncioId/candidature');
     final request = http.MultipartRequest('POST', url);
 
