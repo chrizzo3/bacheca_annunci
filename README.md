@@ -1,17 +1,31 @@
-# bacheca_annunci
+# Bacheca Annunci
 
-A new Flutter project.
+Progetto unificato multi-cartella composto da:
 
-## Getting Started
+- `frontend/` — App **Flutter** (`bacheca_annunci`)
+- `backend/` — Server REST API in **Dart** (`bacheca_annunci_backend`)
 
-This project is a starting point for a Flutter application.
+Entrambi i moduli possono essere eseguiti singolarmente dalla stessa finestra di Android Studio tramite le due configurazioni di avvio:
+- **Backend (server.dart)** (`backend/bin/server.dart`)
+- **Frontend (Flutter)** (`frontend/lib/main.dart`)
 
-A few resources to get you started if this is your first Flutter project:
+## Avvio da terminale
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### Backend
+```bash
+cd backend
+dart pub get
+dart run bin/server.dart
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Frontend
+```bash
+cd frontend
+flutter pub get
+flutter run
+```
+
+## Test
+
+- Backend: `cd backend && dart test`
+- Frontend: `cd frontend && flutter test`
